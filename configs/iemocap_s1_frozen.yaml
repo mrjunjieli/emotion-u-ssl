@@ -1,0 +1,53 @@
+seed: 716
+stage_name: s1_frozen
+exp_root: exp/iemocap
+
+data:
+  emobox_meta_dir: /home/junjie/wespeaker_distentangle/emobox/data/iemocap
+  wav_dir: /data/wespeaker_distentangle/downloads/IEMOCAP/wav
+  sample_rate: 16000
+  val_ratio: 0.2
+  max_train_sec: 10.0
+  max_eval_sec: 35.0
+  num_workers: 4
+
+frontend_args:
+  model_name: /home/junjie/w2v-bert-2.0
+  frozen: true
+  sample_rate: 16000
+  gradient_checkpointing: false
+  layerdrop: 0.0
+  max_input_samples: 560000
+
+pooling_args:
+  feat_dim: 1024
+  layer_num: 25
+  head_num: 64
+  compression_dim: 128
+  embed_dim: 256
+  pooling_head_chunk_size: 8
+  pooling_checkpoint: false
+
+head_args:
+  num_classes: 4
+  scale: 16.0
+  use_uncertainty_scale: true
+  use_exp_term: true
+  gap_offset: 0.7
+  clamp_min: 0.2
+  clamp_max: 6.0
+  detach_uncertainty: false
+
+train:
+  epochs: 20
+  batch_size: 32
+  eval_batch_size: 16
+  grad_accum_steps: 1
+  lr: 1.0e-3
+  frontend_lr_ratio: 1.0
+  weight_decay: 1.0e-4
+  warmup_epochs: 2
+  min_lr_ratio: 0.01
+  max_grad_norm: 5.0
+  enable_amp: true
+  select_metric: ua

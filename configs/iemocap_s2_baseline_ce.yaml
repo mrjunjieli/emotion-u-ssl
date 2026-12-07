@@ -1,0 +1,53 @@
+seed: 716
+stage_name: s2_baseline_ce
+exp_root: exp/iemocap
+
+data:
+  emobox_meta_dir: /home/junjie/wespeaker_distentangle/emobox/data/iemocap
+  wav_dir: /data/wespeaker_distentangle/downloads/IEMOCAP/wav
+  sample_rate: 16000
+  val_ratio: 0.2
+  max_train_sec: 10.0
+  max_eval_sec: 35.0
+  num_workers: 4
+
+frontend_args:
+  model_name: /home/junjie/w2v-bert-2.0
+  frozen: false
+  sample_rate: 16000
+  gradient_checkpointing: true
+  layerdrop: 0.0
+  max_input_samples: 560000
+
+pooling_args:
+  feat_dim: 1024
+  layer_num: 25
+  head_num: 64
+  compression_dim: 128
+  embed_dim: 256
+  pooling_head_chunk_size: 8
+  pooling_checkpoint: true
+
+head_args:
+  num_classes: 4
+  scale: 16.0
+  use_uncertainty_scale: false
+  use_exp_term: false
+  gap_offset: 0.7
+  clamp_min: 0.2
+  clamp_max: 6.0
+  detach_uncertainty: false
+
+train:
+  epochs: 12
+  batch_size: 8
+  eval_batch_size: 8
+  grad_accum_steps: 2
+  lr: 2.0e-4
+  frontend_lr_ratio: 0.1
+  weight_decay: 1.0e-4
+  warmup_epochs: 1
+  min_lr_ratio: 0.05
+  max_grad_norm: 5.0
+  enable_amp: true
+  select_metric: ua
